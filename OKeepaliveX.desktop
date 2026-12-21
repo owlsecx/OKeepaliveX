@@ -1,0 +1,13 @@
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OKeepaliveX
+Comment=Offline keepalived VRRP / LVS configuration-hardening auditor
+Exec=OKeepaliveX
+Icon=/usr/share/icons/Owl.png
+Terminal=true
+Categories=ONet;
+Keywords=OKeepaliveX;owlsec;security;keepalived;vrrp;lvs;ha;hardening;
+StartupNotify=true
