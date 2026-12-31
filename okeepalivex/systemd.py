@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_is_dir, path_is_file
 import re
 from pathlib import Path
 from typing import List, Set, Tuple
@@ -29,12 +30,12 @@ def discover_systemd(ctx: Ctx) -> List[Path]:
     out: List[Path] = []
     for p in _UNIT_PATHS + _OPTION_FILES:
         rp = ctx.real(p)
-        if rp.is_file():
+        if path_is_file(rp):
             out.append(rp)
     for dd in _DROPIN_DIRS:
         rd = ctx.real(dd)
-        if rd.is_dir():
-            out.extend(sorted(x for x in rd.glob("*.conf") if x.is_file()))
+        if path_is_dir(rd):
+            out.extend(sorted(x for x in rd.glob("*.conf") if path_is_file(x)))
     return out
 
 def _kv_lines(text: str) -> List[Tuple[int, str, str]]:
@@ -123,7 +124,7 @@ def discover(ctx: Ctx) -> List[Path]:
     seen: Set[str] = set()
     for c in _MAIN_CANDIDATES:
         rp = ctx.real(c)
-        if rp.is_file() and str(rp) not in seen:
+        if path_is_file(rp) and str(rp) not in seen:
             seen.add(str(rp))
             out.append(rp)
     # also honour -f/--use-file in sysconfig / unit files
@@ -136,7 +137,7 @@ def discover(ctx: Ctx) -> List[Path]:
             cand = m.group(1).strip("'\"")
             if cand.startswith("/"):
                 rp = ctx.real(cand)
-                if rp.is_file() and str(rp) not in seen:
+                if path_is_file(rp) and str(rp) not in seen:
                     seen.add(str(rp))
                     out.append(rp)
     return out

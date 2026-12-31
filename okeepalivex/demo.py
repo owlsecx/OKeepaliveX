@@ -505,7 +505,7 @@ def _demo_build(tmp: Path) -> Dict[str, Path]:
     _demo_write(w / "etc/sysconfig/keepalived", _DEMO_WEAK_SYSCONFIG, 0o644)
     _demo_dirs(w)
     os.chmod(w / "tmp", 0o1777)
-    os.chmod(w / ke, 0o775)
+    os.chmod(w / ke, 0o777)
     os.chmod(w / ke / "scripts", 0o777)
     # ── weak node 2 ──
     _demo_write(w2 / "etc/passwd", _DEMO_PASSWD.replace("@EXTRA@", ""), 0o644)

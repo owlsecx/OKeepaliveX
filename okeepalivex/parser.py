@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_is_file
 import glob
 import os
 import re
@@ -120,7 +121,7 @@ class Doc:
             self.include_issues.append(("OKA-115", "include " + pattern, disp, no))
         real_pat = self.ctx.real(pattern, parent.parent)
         matches = sorted(Path(m) for m in glob.glob(str(real_pat)))
-        matches = [m for m in matches if m.is_file()]
+        matches = [m for m in matches if path_is_file(m)]
         if not matches:
             self.include_issues.append(("OKA-114", "include " + pattern, disp, no))
             return []

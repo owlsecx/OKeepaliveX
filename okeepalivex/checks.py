@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_exists
 import difflib
 import os
 import re
@@ -323,10 +324,10 @@ def _check_script_file(d: Doc, path: str, ref: ScriptRef) -> _FF:
         except OSError:
             tgt = ""
         treal = ctx.real(tgt, real.parent) if tgt else real
-        if tgt and (in_temp_dir(tgt) or is_world_writable(treal) or (treal.exists() and
+        if tgt and (in_temp_dir(tgt) or is_world_writable(treal) or (path_exists(treal) and
                                                                     writable_parent(treal, ctx))):
             ff.append(_f("OKA-055", ref.node, ev + " → " + tgt))
-    if not real.exists():
+    if not path_exists(real):
         ff.append(_f("OKA-047", ref.node, ev + " (not present in audited tree)"))
         return ff
     if not CONFIG.get("check_perms", True):
@@ -397,7 +398,7 @@ def check_scripts(d: Doc) -> _FF:
             parent_w = False
             if not in_temp_dir(p) and CONFIG.get("check_perms", True):
                 rp = d.ctx.real(p)
-                parent_w = rp.parent.exists() and bool(writable_parent(rp, d.ctx))
+                parent_w = path_exists(rp.parent) and bool(writable_parent(rp, d.ctx))
             if in_temp_dir(p) or parent_w:
                 ff.append(_f("OKA-054", n, kw + " " + p))
     return ff

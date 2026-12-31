@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_exists, path_is_dir
 import re
 from datetime import datetime
 from pathlib import Path
@@ -49,7 +50,7 @@ def offer_save(result: str, default_name: str, ask_first: bool = True) -> None:
         if not custom:
             err("No path entered."); return
         custom_p = Path(custom).expanduser()
-        if custom_p.suffix and not custom_p.is_dir():
+        if custom_p.suffix and not path_is_dir(custom_p):
             _write_file(custom_p, result)
             return
         base_dir = custom_p
@@ -58,7 +59,7 @@ def offer_save(result: str, default_name: str, ask_first: bool = True) -> None:
         base_dir = Path(_sd).expanduser()
     fname = _in(f"  [»] Filename [{default_name}]: ") or default_name
     target = base_dir / fname
-    if target.exists():
+    if path_exists(target):
         if _in(f"  [!] File exists: {target}. Overwrite? [y/N]: ", C.ORANGE).lower() != "y":
             info("Save cancelled.")
             return

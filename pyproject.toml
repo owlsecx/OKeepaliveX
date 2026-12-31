@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "okeepalivex"
-version = "1.0"
+version = "2.0.0"
 description = "keepalived (VRRP / LVS) configuration auditor — read-only review of keepalived.conf and includes: VRRP authentication, unicast/multicast transport, notify/track scripts, LVS virtual/real-server health checks, global_defs (SNMP/DBus), the systemd unit and drop-ins and file permissions, with severity-graded CWE/ATT&CK findings, hardening templates and TXT/MD/JSON/CSV/SARIF export"
 readme = "README.md"
 requires-python = ">=3.8"
